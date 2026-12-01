@@ -522,30 +522,25 @@ private:
         GameMemento memento;
         std::stringstream ss;
 
-        // 1. Base
         ss << base->getHealth() << " " << base->getMaxUnits() << " "
             << base->getGold() << " " << base->getOre() << " " << base->getWood() << " "
             << base->getMaxResources() << "\n";
 
-        // 2. Progress
         ss << currentTurn << " " << nextUnitId << " " << nextBuildingId << " "
             << currentEnergy << " " << maxEnergy << " " << labLevel << " "
             << armorResearchDone << " " << damageResearchDone << " " << speedResearchDone << "\n";
 
-        // 3. Buildings
         ss << buildings.size() << "\n";
         for (const auto& b : buildings) {
             ss << b.id << " " << static_cast<int>(b.type) << " " << b.x << " " << b.y << " "
                 << b.hp << " " << b.maxHp << " " << b.isBuilt << " " << b.buildTimeLeft << "\n";
         }
 
-        // 4. Research
         ss << research.size() << "\n";
         for (const auto& r : research) {
             ss << r.name << " " << r.turnsLeft << "\n";
         }
 
-        // 5. Units
         ss << field->size() << "\n";
         for (std::size_t i = 0; i < field->size(); ++i) {
             Unit* u = field->getUnit(i);
@@ -555,7 +550,6 @@ private:
                 << u->getMovesLeft() << " " << std::quoted(u->getOrder()) << "\n";
         }
 
-        // 6. Map Terrain
         ss << field->getWidth() << " " << field->getHeight() << "\n";
         for (int y = 0; y < field->getHeight(); ++y) {
             for (int x = 0; x < field->getWidth(); ++x) {
@@ -564,7 +558,6 @@ private:
             ss << "\n";
         }
 
-        // 7. Neutral Objects
         ss << field->getObjects().size() << "\n";
         for (const auto& pair : field->getObjects()) {
             ss << pair.first.first << " " << pair.first.second << " " << pair.second->getType() << "\n";
@@ -578,22 +571,18 @@ private:
     void restoreFromMemento(const GameMemento& memento) {
         std::stringstream ss(memento.payload);
 
-        // Clear current state
         base->clearUnits();
-        field->clearAll(); // Clears units, terrain and objects
+        field->clearAll();
         buildings.clear();
         research.clear();
 
-        // 1. Base
         int h, maxU, g, o, w, maxRes;
         ss >> h >> maxU >> g >> o >> w >> maxRes;
         base->restoreState(h, maxU, g, o, w, maxRes);
 
-        // 2. Progress
         ss >> currentTurn >> nextUnitId >> nextBuildingId >> currentEnergy >> maxEnergy >> labLevel
             >> armorResearchDone >> damageResearchDone >> speedResearchDone;
 
-        // 3. Buildings
         std::size_t bCount; ss >> bCount;
         for (std::size_t i = 0; i < bCount; ++i) {
             int id, typeInt, bx, by, bhp, bmaxHp, isBuiltInt, timeLeft;
@@ -603,7 +592,6 @@ private:
             buildings.push_back(b);
         }
 
-        // 4. Research
         std::size_t rCount; ss >> rCount;
         for (std::size_t i = 0; i < rCount; ++i) {
             std::string rname; int turns;
@@ -611,7 +599,6 @@ private:
             research.emplace_back(rname, turns);
         }
 
-        // 5. Units
         std::size_t uCount; ss >> uCount;
         for (std::size_t i = 0; i < uCount; ++i) {
             int id, ux, uy, hp, maxHp, arm, atk, spd, moves; std::string type, order;
@@ -628,7 +615,6 @@ private:
             }
         }
 
-        // 6. Map Terrain
         int ww, wh; ss >> ww >> wh;
         for (int y = 0; y < wh; ++y) {
             for (int x = 0; x < ww; ++x) {
@@ -640,7 +626,6 @@ private:
             }
         }
 
-        // 7. Neutral Objects
         std::size_t oCount; ss >> oCount;
         for (std::size_t i = 0; i < oCount; ++i) {
             int ox, oy; std::string oType;

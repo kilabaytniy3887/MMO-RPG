@@ -13,7 +13,7 @@
 #include "ScenariosLab2.h"
 #include "ScenariosLab3.h"
 #include "ScenariosLab4.h"
-#include "ScenariosLab5.h" // Подключаем новые сценарии
+#include "ScenariosLab5.h"
 #include "GameFacade.h" 
 
 void clearScreen() {

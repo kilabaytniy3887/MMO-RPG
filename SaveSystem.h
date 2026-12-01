@@ -5,14 +5,12 @@
 #include <cstdint>
 #include <iterator>
 
-// --- Memento Pattern ---
 struct GameMemento {
     std::string magic = "GAME_SAVE_V1";
     std::string payload;
     uint32_t checksum = 0;
 };
 
-// --- File Validator ---
 class FileValidator {
 public:
     static uint32_t calculateCRC32(const std::string& data) {
@@ -42,7 +40,6 @@ public:
     }
 };
 
-// --- Saver ---
 class GameSaver {
 public:
     static bool save(const GameMemento& memento, const std::string& filename) {
@@ -57,11 +54,10 @@ public:
         file << memento.payload;
 
         std::cout << "[Saver] Game successfully saved to " << filename << "\n";
-        return true; // RAII will close the file automatically
+        return true;
     }
 };
 
-// --- Loader ---
 class GameLoader {
 public:
     static bool load(GameMemento& memento, const std::string& filename) {
@@ -76,7 +72,7 @@ public:
 
         std::getline(file, magic);
         file >> checksum;
-        file.ignore(); // Skip the newline after checksum
+        file.ignore();
 
         std::string payload((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
 

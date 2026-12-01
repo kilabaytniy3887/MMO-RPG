@@ -226,7 +226,6 @@ public:
             return true;
         }
 
-        // Новые команды сохранения/загрузки
         if (cmd == "save") {
             std::string filename; ss >> filename;
             if (filename.empty()) filename = "savegame.txt";

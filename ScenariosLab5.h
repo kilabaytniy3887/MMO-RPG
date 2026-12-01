@@ -4,7 +4,6 @@
 #include <iostream>
 #include <fstream>
 
-// Сценарий 1: Сохранение текущего состояния
 inline void scenario51() {
     std::cout << "\n Scenario 1: Saving current state \n";
     AllUnitsFactory factory;
@@ -17,7 +16,6 @@ inline void scenario51() {
     facade.executeUserInput("save game1.sav");
 }
 
-// Сценарий 2: Загрузка сохраненного состояния
 inline void scenario52() {
     std::cout << "\n Scenario 2: Loading saved state \n";
     AllUnitsFactory factory;
@@ -29,7 +27,6 @@ inline void scenario52() {
     facade.executeUserInput("stats units");
 }
 
-// Сценарий 3: Загрузка поврежденного файла
 inline void scenario53() {
     std::cout << "\n Scenario 3: Loading corrupted file \n";
     AllUnitsFactory factory;
@@ -54,7 +51,6 @@ inline void scenario53() {
     facade.executeUserInput("load game1.sav");
 }
 
-// Сценарий 4: Сохранение во время активной игры и продолжение
 inline void scenario54() {
     std::cout << "\n Scenario 4: Saving during active game \n";
     AllUnitsFactory factory;

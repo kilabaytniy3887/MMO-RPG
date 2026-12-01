@@ -76,7 +76,7 @@ public:
 
     virtual char getSymbol() const { return ' '; }
     virtual int getColor() const { return 7; }
-    virtual std::string getType() const { return "Unknown"; } // Added for Serialization
+    virtual std::string getType() const { return "Unknown"; }
 
     friend std::ostream& operator<<(std::ostream& os, const NeutralObject& obj) {
         os << "NeutralObject[Symbol:" << obj.getSymbol() << "]";

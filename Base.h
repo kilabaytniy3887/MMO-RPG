@@ -32,8 +32,6 @@ public:
         nextUnitId(1), factory(f) {
     }
 
-    // ИСПРАВЛЕНИЕ: GameField владеет юнитами и удаляет их. 
-    // Base просто очищает свой список указателей.
     ~Base() {
         units.clear();
     }

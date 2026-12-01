@@ -11,6 +11,9 @@ public:
     int getValue() const { return value; }
     int getMaxValue() const { return maxValue; }
 
+    void setValue(int v) { value = (v < 0) ? 0 : (v > maxValue ? maxValue : v); }
+    void setMaxValue(int v) { maxValue = v; }
+
     void decrease(int amount) {
         value -= amount;
         if (value < 0) value = 0;
@@ -36,6 +39,7 @@ private:
 public:
     Armor(int v = 0) : value(v > 0 ? v : 0) {}
     int getValue() const { return value; }
+    void setValue(int v) { value = v > 0 ? v : 0; }
     void increase(int amount) { value += amount; }
     int reduceDamage(int damage) const {
         int reduced = damage - value;
@@ -49,6 +53,7 @@ private:
 public:
     Attack(int v = 10) : value(v > 0 ? v : 0) {}
     int getValue() const { return value; }
+    void setValue(int v) { value = v > 0 ? v : 0; }
     void increase(int amount) { value += amount; }
     int calculateDamage(const Armor& targetArmor) const {
         return targetArmor.reduceDamage(value);

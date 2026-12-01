@@ -1,0 +1,29 @@
+GAME_SAVE_V1
+561442964
+5000 20 1440 780 1240 1500
+1 2 1 200 200 0 0 0 0
+0
+0
+1
+1 Kobold 3 2 100 100 5 15 1 0 "Gather Wood"
+20 20
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Forest Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 

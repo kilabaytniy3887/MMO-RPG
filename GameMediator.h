@@ -4,12 +4,14 @@
 #include "UnitFactory.h"
 #include "GameEntities.h"
 #include "Logger.h"
+#include "SaveSystem.h"
 #include <vector>
 #include <memory>
 #include <iostream>
 #include <algorithm>
 #include <map>
 #include <sstream>
+#include <iomanip>
 
 class ICommand;
 
@@ -497,4 +499,159 @@ public:
     }
     int getUnitX(int id) { int i = findUnitIndex(id); return i != -1 ? field->getUnit(i)->getX() : -1; }
     int getUnitY(int id) { int i = findUnitIndex(id); return i != -1 ? field->getUnit(i)->getY() : -1; }
+
+    void saveGame(const std::string& filename) {
+        GameMemento memento = createMemento();
+        GameSaver::save(memento, filename);
+        if (logger) logger->log("INFO", "SYSTEM", "Game saved to " + filename);
+    }
+
+    void loadGame(const std::string& filename) {
+        GameMemento memento;
+        if (GameLoader::load(memento, filename)) {
+            restoreFromMemento(memento);
+            if (logger) logger->log("INFO", "SYSTEM", "Game loaded from " + filename);
+        }
+        else {
+            std::cout << "[Mediator] Game load failed!\n";
+        }
+    }
+
+private:
+    GameMemento createMemento() {
+        GameMemento memento;
+        std::stringstream ss;
+
+        // 1. Base
+        ss << base->getHealth() << " " << base->getMaxUnits() << " "
+            << base->getGold() << " " << base->getOre() << " " << base->getWood() << " "
+            << base->getMaxResources() << "\n";
+
+        // 2. Progress
+        ss << currentTurn << " " << nextUnitId << " " << nextBuildingId << " "
+            << currentEnergy << " " << maxEnergy << " " << labLevel << " "
+            << armorResearchDone << " " << damageResearchDone << " " << speedResearchDone << "\n";
+
+        // 3. Buildings
+        ss << buildings.size() << "\n";
+        for (const auto& b : buildings) {
+            ss << b.id << " " << static_cast<int>(b.type) << " " << b.x << " " << b.y << " "
+                << b.hp << " " << b.maxHp << " " << b.isBuilt << " " << b.buildTimeLeft << "\n";
+        }
+
+        // 4. Research
+        ss << research.size() << "\n";
+        for (const auto& r : research) {
+            ss << r.name << " " << r.turnsLeft << "\n";
+        }
+
+        // 5. Units
+        ss << field->size() << "\n";
+        for (std::size_t i = 0; i < field->size(); ++i) {
+            Unit* u = field->getUnit(i);
+            ss << u->getId() << " " << u->getType() << " " << u->getX() << " " << u->getY() << " "
+                << u->getHealth().getValue() << " " << u->getHealth().getMaxValue() << " "
+                << u->getArmor() << " " << u->getAttack() << " " << u->getSpeed() << " "
+                << u->getMovesLeft() << " " << std::quoted(u->getOrder()) << "\n";
+        }
+
+        // 6. Map Terrain
+        ss << field->getWidth() << " " << field->getHeight() << "\n";
+        for (int y = 0; y < field->getHeight(); ++y) {
+            for (int x = 0; x < field->getWidth(); ++x) {
+                ss << field->getTerrainAt(x, y)->getName() << " ";
+            }
+            ss << "\n";
+        }
+
+        // 7. Neutral Objects
+        ss << field->getObjects().size() << "\n";
+        for (const auto& pair : field->getObjects()) {
+            ss << pair.first.first << " " << pair.first.second << " " << pair.second->getType() << "\n";
+        }
+
+        memento.payload = ss.str();
+        memento.checksum = FileValidator::calculateCRC32(memento.payload);
+        return memento;
+    }
+
+    void restoreFromMemento(const GameMemento& memento) {
+        std::stringstream ss(memento.payload);
+
+        // Clear current state
+        base->clearUnits();
+        field->clearAll(); // Clears units, terrain and objects
+        buildings.clear();
+        research.clear();
+
+        // 1. Base
+        int h, maxU, g, o, w, maxRes;
+        ss >> h >> maxU >> g >> o >> w >> maxRes;
+        base->restoreState(h, maxU, g, o, w, maxRes);
+
+        // 2. Progress
+        ss >> currentTurn >> nextUnitId >> nextBuildingId >> currentEnergy >> maxEnergy >> labLevel
+            >> armorResearchDone >> damageResearchDone >> speedResearchDone;
+
+        // 3. Buildings
+        std::size_t bCount; ss >> bCount;
+        for (std::size_t i = 0; i < bCount; ++i) {
+            int id, typeInt, bx, by, bhp, bmaxHp, isBuiltInt, timeLeft;
+            ss >> id >> typeInt >> bx >> by >> bhp >> bmaxHp >> isBuiltInt >> timeLeft;
+            Building b(id, static_cast<Building::Type>(typeInt), bx, by);
+            b.hp = bhp; b.maxHp = bmaxHp; b.isBuilt = isBuiltInt; b.buildTimeLeft = timeLeft;
+            buildings.push_back(b);
+        }
+
+        // 4. Research
+        std::size_t rCount; ss >> rCount;
+        for (std::size_t i = 0; i < rCount; ++i) {
+            std::string rname; int turns;
+            ss >> rname >> turns;
+            research.emplace_back(rname, turns);
+        }
+
+        // 5. Units
+        std::size_t uCount; ss >> uCount;
+        for (std::size_t i = 0; i < uCount; ++i) {
+            int id, ux, uy, hp, maxHp, arm, atk, spd, moves; std::string type, order;
+            ss >> id >> type >> ux >> uy >> hp >> maxHp >> arm >> atk >> spd >> moves >> std::quoted(order);
+
+            Unit* u = factory->createUnit(type, id, ux, uy);
+            if (u) {
+                u->setBase(base);
+                u->setLogger(logger);
+                u->restoreStats(hp, maxHp, arm, atk, spd, moves, order);
+                if (field->addUnit(u)) {
+                    base->registerUnit(u);
+                }
+            }
+        }
+
+        // 6. Map Terrain
+        int ww, wh; ss >> ww >> wh;
+        for (int y = 0; y < wh; ++y) {
+            for (int x = 0; x < ww; ++x) {
+                std::string tName; ss >> tName;
+                if (tName == "Forest") field->setTerrain(x, y, std::make_shared<Forest>());
+                else if (tName == "Mountains") field->setTerrain(x, y, std::make_shared<Mountains>());
+                else if (tName == "Swamp") field->setTerrain(x, y, std::make_shared<Swamp>());
+                else field->setTerrain(x, y, std::make_shared<Plains>());
+            }
+        }
+
+        // 7. Neutral Objects
+        std::size_t oCount; ss >> oCount;
+        for (std::size_t i = 0; i < oCount; ++i) {
+            int ox, oy; std::string oType;
+            ss >> ox >> oy >> oType;
+            if (oType == "Altar") field->addObject(ox, oy, std::make_unique<Altar>());
+            else if (oType == "EnergySource") field->addObject(ox, oy, std::make_unique<EnergySource>());
+            else if (oType == "Trap") field->addObject(ox, oy, std::make_unique<Trap>());
+            else if (oType == "TreasureChest") field->addObject(ox, oy, std::make_unique<TreasureChest>());
+            else if (oType == "Castle") field->addObject(ox, oy, std::make_unique<Castle>());
+        }
+
+        std::cout << "[Mediator] Game state successfully restored!\n";
+    }
 };

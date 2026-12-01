@@ -61,6 +61,17 @@ public:
     int getDamageMultiplier() const { return dmgMult; }
     void setDamageMultiplier(int mult) { dmgMult = mult; }
 
+    // Восстановление состояния из Memento
+    void restoreStats(int hp, int maxHp, int arm, int atk, int spd, int moves, const std::string& order) {
+        health.setMaxValue(maxHp);
+        health.setValue(hp);
+        armor.setValue(arm);
+        attack.setValue(atk);
+        speed = spd;
+        movesLeft = moves;
+        currentOrder = order;
+    }
+
     void move(int newX, int newY) {
         x = newX; y = newY;
         if (logger) {

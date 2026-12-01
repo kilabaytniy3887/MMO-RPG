@@ -1,5 +1,6 @@
 #pragma once
 #include "GameMediator.h"
+#include "SaveSystem.h"
 
 class ICommand {
 public:
@@ -97,6 +98,22 @@ public:
     UndoCommand(GameMediator* m) : med(m) {}
     void execute() override { med->undoLastCommand(); }
     void undo() override {}
+};
+
+class SaveCommand : public ICommand {
+    GameMediator* med; std::string filename;
+public:
+    SaveCommand(GameMediator* m, std::string f) : med(m), filename(f) {}
+    void execute() override { med->saveGame(filename); }
+    void undo() override { std::cout << "[Undo] Save cannot be undone.\n"; }
+};
+
+class LoadCommand : public ICommand {
+    GameMediator* med; std::string filename;
+public:
+    LoadCommand(GameMediator* m, std::string f) : med(m), filename(f) {}
+    void execute() override { med->loadGame(filename); }
+    void undo() override { std::cout << "[Undo] Load cannot be undone.\n"; }
 };
 
 inline void GameMediator::executeCommand(std::unique_ptr<ICommand> cmd) {

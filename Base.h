@@ -32,8 +32,9 @@ public:
         nextUnitId(1), factory(f) {
     }
 
+    // ИСПРАВЛЕНИЕ: GameField владеет юнитами и удаляет их. 
+    // Base просто очищает свой список указателей.
     ~Base() {
-        for (Unit* u : units) delete u;
         units.clear();
     }
 
@@ -50,6 +51,26 @@ public:
     int getCurrentUnits() const { return currentUnits; }
 
     void increaseStorageLimit(int amount) { maxResourceStorage += amount; }
+
+    void restoreState(int h, int maxU, int g, int o, int w, int maxRes) {
+        health = h;
+        maxUnits = maxU;
+        gold = g;
+        ore = o;
+        wood = w;
+        maxResourceStorage = maxRes;
+    }
+
+    void clearUnits() {
+        units.clear();
+        currentUnits = 0;
+    }
+
+    void registerUnit(Unit* u) {
+        units.push_back(u);
+        u->subscribe(this);
+        currentUnits++;
+    }
 
     void addGold(int a) {
         gold += a;

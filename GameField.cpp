@@ -52,16 +52,16 @@ GameField& GameField::operator=(GameField&& other) noexcept {
 bool GameField::addUnit(Unit* unit) {
     if (!unit) return false;
     if (units.size() >= static_cast<std::size_t>(maxUnits)) {
-        std::cout << "Превышен лимит юнитов на поле!\n";
+        std::cout << "Unit limit on the field exceeded!\n";
         delete unit; return false;
     }
     if (unit->getX() < 0 || unit->getX() >= width || unit->getY() < 0 || unit->getY() >= height) {
-        std::cout << "Юнит вне границ поля!\n";
+        std::cout << "Unit is out of field bounds!\n";
         delete unit; return false;
     }
     for (Unit* u : units) {
         if (u->getX() == unit->getX() && u->getY() == unit->getY()) {
-            std::cout << "Клетка уже занята!\n";
+            std::cout << "Cell is already occupied!\n";
             delete unit; return false;
         }
     }
@@ -93,11 +93,11 @@ Unit* GameField::getUnit(std::size_t index) const { return index < units.size() 
 void GameField::populateField(UnitFactory& factory, const std::string& type, int id, int x, int y) {
     Unit* newUnit = factory.createUnit(type, id, x, y);
     if (!newUnit) {
-        std::cout << "Фабрика не смогла создать юнит типа: " << type << "\n"; return;
+        std::cout << "Factory failed to create unit of type: " << type << "\n"; return;
     }
     if (x >= 0 && x < width && y >= 0 && y < height) {
         if (!terrainMap[y][x]->isPassable(*newUnit)) {
-            std::cout << "Ошибка: " << type << " не может находиться на этом ландшафте!\n";
+            std::cout << "Error: " << type << " cannot be placed on this terrain!\n";
             delete newUnit; return;
         }
     }

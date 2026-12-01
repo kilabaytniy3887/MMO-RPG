@@ -76,6 +76,7 @@ public:
 
     virtual char getSymbol() const { return ' '; }
     virtual int getColor() const { return 7; }
+    virtual std::string getType() const { return "Unknown"; } // Added for Serialization
 
     friend std::ostream& operator<<(std::ostream& os, const NeutralObject& obj) {
         os << "NeutralObject[Symbol:" << obj.getSymbol() << "]";
@@ -92,6 +93,7 @@ public:
     }
     char getSymbol() const override { return 'I'; }
     int getColor() const override { return 13; }
+    std::string getType() const override { return "Altar"; }
 };
 
 class EnergySource : public NeutralObject {
@@ -103,6 +105,7 @@ public:
     }
     char getSymbol() const override { return 'I'; }
     int getColor() const override { return 12; }
+    std::string getType() const override { return "EnergySource"; }
 };
 
 class Trap : public NeutralObject {
@@ -113,6 +116,7 @@ public:
         NeutralObject::interact(unit);
     }
     char getSymbol() const override { return ' '; }
+    std::string getType() const override { return "Trap"; }
 };
 
 class TreasureChest : public NeutralObject {
@@ -123,6 +127,7 @@ public:
         NeutralObject::interact(unit);
     }
     char getSymbol() const override { return ' '; }
+    std::string getType() const override { return "TreasureChest"; }
 };
 
 class Castle : public NeutralObject {
@@ -134,6 +139,7 @@ public:
     }
     char getSymbol() const override { return 'B'; }
     int getColor() const override { return 9; }
+    std::string getType() const override { return "Castle"; }
 };
 
 inline void operator+(Unit& unit, TreasureChest& chest) { chest.interact(unit); }

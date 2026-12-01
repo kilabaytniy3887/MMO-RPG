@@ -1,5 +1,5 @@
-﻿#include <iostream>
-#include <cstdlib>
+﻿#include <cstdlib>
+#include <iostream>
 #include <ctime>
 #include <windows.h>
 #include <cmath>
@@ -13,6 +13,7 @@
 #include "ScenariosLab2.h"
 #include "ScenariosLab3.h"
 #include "ScenariosLab4.h"
+#include "ScenariosLab5.h" // Подключаем новые сценарии
 #include "GameFacade.h" 
 
 void clearScreen() {
@@ -27,7 +28,7 @@ void waitForEnter() {
 
 void runFreePlay() {
     clearScreen();
-    std::cout << "\n=== FREE PLAY MODE (Lab 4 Architecture) ===\n";
+    std::cout << "\n=== FREE PLAY MODE (Lab 5 Architecture) ===\n";
 
     int w = 20, h = 20;
     int baseX = 2, baseY = 2;
@@ -121,6 +122,7 @@ void runFreePlay() {
         std::cout << "3. View Game State\n";
         std::cout << "4. End Turn (Next Turn)\n";
         std::cout << "5. Logging Settings\n";
+        std::cout << "6. Save / Load Game\n";
         std::cout << "0. Exit to main menu\nChoice: ";
 
         if (!(std::cin >> mainChoice)) { std::cin.clear(); std::cin.ignore(10000, '\n'); continue; }
@@ -403,6 +405,33 @@ void runFreePlay() {
             }
             break;
         }
+        case 6: {
+            int saveChoice = -1;
+            while (saveChoice != 0) {
+                clearScreen();
+                std::cout << "\n=== SAVE / LOAD GAME ===\n";
+                std::cout << "1. Save Game\n";
+                std::cout << "2. Load Game\n";
+                std::cout << "0. Back\nChoice: ";
+                std::cin >> saveChoice;
+
+                if (saveChoice == 1) {
+                    std::string filename;
+                    std::cout << "Enter filename to save: ";
+                    std::cin >> filename;
+                    facade.executeUserInput("save " + filename);
+                    waitForEnter();
+                }
+                else if (saveChoice == 2) {
+                    std::string filename;
+                    std::cout << "Enter filename to load: ";
+                    std::cin >> filename;
+                    facade.executeUserInput("load " + filename);
+                    waitForEnter();
+                }
+            }
+            break;
+        }
         }
     }
 }
@@ -423,7 +452,8 @@ int main() {
         std::cout << "2. Lab 2 Scenarios\n";
         std::cout << "3. Lab 3 Scenarios (Patterns)\n";
         std::cout << "4. Lab 4 Scenarios (Logging)\n";
-        std::cout << "5. Free play\n";
+        std::cout << "5. Lab 5 Scenarios (Serialization)\n";
+        std::cout << "6. Free play\n";
         std::cout << "0. Exit\n";
         std::cout << "Choose an option: ";
         std::cin >> choice;
@@ -504,6 +534,27 @@ int main() {
             }
         }
         else if (choice == 5) {
+            int subChoice = -1;
+            while (subChoice != 0) {
+                clearScreen();
+                std::cout << "\n    LAB 5 SCENARIOS (SERIALIZATION)\n";
+                std::cout << "1. Scenario 1 (Save current state)\n";
+                std::cout << "2. Scenario 2 (Load saved state)\n";
+                std::cout << "3. Scenario 3 (Load corrupted file)\n";
+                std::cout << "4. Scenario 4 (Save during active game)\n";
+                std::cout << "0. Back\nChoice: ";
+                std::cin >> subChoice;
+                if (std::cin.fail()) { std::cin.clear(); std::cin.ignore(10000, '\n'); continue; }
+                switch (subChoice) {
+                case 1: scenario51(); waitForEnter(); break;
+                case 2: scenario52(); waitForEnter(); break;
+                case 3: scenario53(); waitForEnter(); break;
+                case 4: scenario54(); waitForEnter(); break;
+                case 0: break;
+                }
+            }
+        }
+        else if (choice == 6) {
             runFreePlay();
         }
         else if (choice == 0) {

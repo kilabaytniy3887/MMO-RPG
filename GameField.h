@@ -40,8 +40,17 @@ public:
     bool empty() const { return units.empty(); }
     void clear();
 
+    void clearAll() {
+        clear();
+        objects.clear();
+        initTerrain(width, height);
+    }
+
     int getWidth()  const { return width; }
     int getHeight() const { return height; }
+
+    std::shared_ptr<Terrain> getTerrainAt(int x, int y) const { return terrainMap[y][x]; }
+    const std::map<std::pair<int, int>, std::unique_ptr<NeutralObject>>& getObjects() const { return objects; }
 
     void populateField(UnitFactory& factory, const std::string& type, int id, int x, int y);
     void printField() const;

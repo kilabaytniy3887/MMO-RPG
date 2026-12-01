@@ -1,29 +1,26 @@
 GAME_SAVE_V1
-40X0236172
-5000 20 1420 770 1160 1500
-1 2 1 200 200 0 0 0 0
-0
-0
 1
-1 Berserk 10 10 130 130 15 60 1 0 "Move to (10,10)"
-20 20
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
-Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains Plains 
+X19020971
+{
+  "baseData": {
+    "x": 4, "y": 4, "health": 5000, "defenseLevel": 10, "maxUnits": 20, "currentUnits": 0, "wood": 1160, "metal": 770, "gold": 1420, "maxResources": 1500, "energy": 200, "maxEnergy": 200,
+    "buildings": [
+    ]
+  },
+  "unitsData": [
+    {"id": 1, "type": "Berserk", "health": 130, "maxHealth": 130, "attack": 60, "armor": 15, "speed": 1, "x": 10, "y": 10, "currentOrder": "Move to (10,10)", "actionPoints": 0, "state": "Alive"}
+  ],
+  "mapData": {
+    "width": 20, "height": 20,
+    "terrainTypes": [
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ]
+  },
+  "neutralObjectsData": [
+  ],
+  "gameProgressData": {
+    "turnNumber": 1, "labLevel": 0, "nextUnitId": 2, "nextBuildingId": 1, "armorResearchDone": false, "damageResearchDone": false, "speedResearchDone": false,
+    "currentResearch": [
+    ]
+  }
+}
